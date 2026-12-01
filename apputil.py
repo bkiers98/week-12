@@ -1,13 +1,21 @@
 import numpy as np
 from IPython.display import clear_output
 import time
+from scipy.signal import convolve2d
 import seaborn as sns
 import matplotlib.pyplot as plt
 
 
 def update_board(current_board):
     # your code here ...
-    updated_board = current_board
+    kernel = np.array([
+        [1, 1, 1],
+        [1, 0, 1],
+        [1, 1, 1]
+    ])
+    num_neighbors = convolve2d(current_board, kernel,
+                               mode='full', boundary='fill')
+    updated_board = np.where(num_neighbors == 2, 1, 0)
 
     return updated_board
 
