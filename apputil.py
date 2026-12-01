@@ -7,15 +7,18 @@ import matplotlib.pyplot as plt
 
 
 def update_board(current_board):
-    # your code here ...
     kernel = np.array([
         [1, 1, 1],
         [1, 0, 1],
         [1, 1, 1]
     ])
     num_neighbors = convolve2d(current_board, kernel,
-                               mode='full', boundary='fill')
-    updated_board = np.where(num_neighbors == 2, 1, 0)
+                               mode='same', boundary='fill')
+    updated_board = np.where(
+        num_neighbors == 2,
+        current_board,
+        np.where(num_neighbors == 3, 1, 0)
+    )
 
     return updated_board
 
