@@ -7,13 +7,19 @@ import matplotlib.pyplot as plt
 
 
 def update_board(current_board):
+    """
+    Takes in a binary NumPy array and performs one step of
+    Conway's Game of Life on the array.
+    """
     kernel = np.array([
         [1, 1, 1],
         [1, 0, 1],
         [1, 1, 1]
     ])
+
     num_neighbors = convolve2d(current_board, kernel,
-                               mode='same', boundary='fill')
+                            mode='same', boundary='fill')
+    
     updated_board = np.where(
         num_neighbors == 2,
         current_board,
